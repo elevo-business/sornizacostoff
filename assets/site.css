@@ -699,3 +699,22 @@ form.req .micro.strong { color: var(--ink); }
 .offer-main > p + p, .calm-copy p + p { margin-top: -.2rem; }
 @media (max-width: 760px) { .vc blockquote p { font-size: 1.05rem; line-height: 1.5; } }
 @media (min-width: 1101px) { .venn-wrap { grid-template-columns: 340px minmax(0, 1fr); } .venn { width: 340px; } }
+/* Final pass: mobile hero fits Belegleiste above the fold even with browser bars */
+@media (max-width: 860px) {
+  .hero-photo { height: max(104px, 16svh); }
+  .hero-photo img { object-position: 82% 10%; }
+  .hero-copy { gap: .5rem; padding-top: .6rem; padding-bottom: 1rem; }
+  .hero h1 { font-size: clamp(1.7rem, 1.1rem + 3vw, 2.2rem); line-height: 1.06; }
+  .hero .label { font-size: .65rem; line-height: 1.5; }
+  .hero .cta { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .hero .cta .btn { padding: .8rem .7rem; font-size: .8125rem; line-height: 1.25; }
+  .hero .cta .btn .arrow { display: none; }
+  .hero .micro.strong { margin-top: .5rem !important; font-size: .875rem; }
+}
+/* Final pass: legend under the four circles on desktop, two columns */
+@media (min-width: 861px) {
+  .venn-wrap { grid-template-columns: 1fr; justify-items: start; }
+  .venn { width: 320px; }
+  .venn-legend { grid-template-columns: 1fr 1fr; gap: .8rem 1.6rem; width: 100%; }
+}
+.fact b { hyphens: manual; }
