@@ -28,8 +28,55 @@ if out.exists():
 out.mkdir()
 shutil.copytree(root / "assets", out / "assets")
 
+ABBR = {"ca", "bzw", "B", "a", "Abs", "lit", "Nr", "insb", "ggf", "Dipl", "Str", "u", "z", "v", "m", "usw", "etc", "inkl", "evtl"}
+MAX = 180  # briefing 1.7: at most 4–5 lines per paragraph on a phone
+
+
+def split_sentences(inner):
+    """Split paragraph HTML at sentence ends that sit outside inline tags."""
+    parts, start, depth, i = [], 0, 0, 0
+    while i < len(inner):
+        c = inner[i]
+        if c == "<":
+            j = inner.index(">", i)
+            tag = inner[i:j + 1]
+            if not tag.startswith("<br") and not tag.endswith("/>"):
+                depth += -1 if tag.startswith("</") else 1
+            i = j + 1
+            continue
+        if c in ".!?" and depth == 0 and inner[i + 1:i + 2] == " ":
+            nxt = inner[i + 2:i + 3]
+            word = re.findall(r"([A-Za-zÄÖÜäöüß]+)$", inner[start:i])
+            if nxt and (nxt.isupper() or nxt in "„\"") and not (word and word[0] in ABBR):
+                parts.append(inner[start:i + 1])
+                start = i + 2
+        i += 1
+    parts.append(inner[start:])
+    return [p for p in parts if p.strip()]
+
+
+def split_long_paragraphs(html):
+    def fix(m):
+        attrs, inner = m.group(1), m.group(2)
+        if len(re.sub(r"<[^>]+>", "", inner)) <= MAX + 40:
+            return m.group(0)
+        chunks, cur = [], ""
+        for s in split_sentences(inner):
+            if cur and len(re.sub(r"<[^>]+>", "", cur + " " + s)) > MAX:
+                chunks.append(cur)
+                cur = s
+            else:
+                cur = f"{cur} {s}" if cur else s
+        chunks.append(cur)
+        return "".join(f"<p{attrs}>{c}</p>" for c in chunks)
+    return re.sub(r"<p((?: [^>]*)?)>((?:(?!</?p[ >]).)*?)</p>", fix, html, flags=re.S)
+
+
+def include(text):
+    return re.sub(r"<!-- include: (\S+) -->", lambda m: (src / m.group(1)).read_text().rstrip("\n"), text)
+
 head = (src / "_head.html").read_text()
-header = (src / "_header.html").read_text()
+header = include((src / "_header.html").read_text())
 footer = (src / "_footer.html").read_text()
 
 seen = set()
@@ -48,7 +95,7 @@ for page in sorted(p for p in src.glob("*.html") if not p.name.startswith("_")):
     r = "../" * depth or "./"
     nav_key = re.search(r"<!-- nav: (\S+) -->", text)
 
-    text = re.sub(r"<!-- include: (\S+) -->", lambda m: (src / m.group(1)).read_text().rstrip("\n"), text)
+    text = include(text)
     page_head, body = text.split("<!-- body -->", 1)
     page_head = re.sub(r"<!-- (path|nav):\s*\S*?\s*-->\n?", "", page_head)
     nav = header
@@ -58,7 +105,7 @@ for page in sorted(p for p in src.glob("*.html") if not p.name.startswith("_")):
         "<!doctype html>\n<html lang=\"de\">\n<head>\n" + head + page_head.strip() + "\n</head>\n"
         f"<body data-page=\"{page.stem}\">\n" + nav + body.strip() + "\n" + footer + "</body>\n</html>\n"
     )
-    html = html.replace("{{r}}", r).replace("{{cal}}", CAL)
+    html = split_long_paragraphs(html.replace("{{r}}", r).replace("{{cal}}", CAL))
     if "{{" in html:
         sys.exit(f"build: unreplaced placeholder in {page.name}")
     target = out / path / "index.html"

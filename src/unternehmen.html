@@ -22,16 +22,19 @@
 <section class="sec on-white" aria-label="Angebote für Unternehmen">
   <div class="wrap">
     <div class="b2b-offers">
-      <div><h2>Der Start gelingt</h2><p>Onboarding-Coaching für die ersten 100 Tage und die Probezeit. Ihre neue Führungskraft findet schneller ihre Rolle, baut tragfähige Beziehungen auf und trifft die ersten Entscheidungen sicher.</p></div>
-      <div><h2>Führung wird wirksamer</h2><p>Executive Coaching, auf Wunsch mit Hogan-Diagnostik. Ihre Führungskraft baut ihre Stärken aus und erhöht ihre Wirksamkeit in Kommunikation, Präsenz und Führungsalltag.</p></div>
-      <div><h2>Trennungen mit Respekt</h2><p>Outplacement für einzelne Führungskräfte oder mehrere Betroffene, etwa bei einer Standortschließung, auf Wunsch mit Hogan-Diagnostik. Ein fairer Übergang stärkt auch das Vertrauen derer, die bleiben.</p></div>
+      <div><svg class="ico" aria-hidden="true"><use href="#i-door"/></svg><h2>Der Start gelingt</h2><p>Onboarding-Coaching für die ersten 100 Tage und die Probezeit. Ihre neue Führungskraft findet schneller ihre Rolle, baut tragfähige Beziehungen auf und trifft die ersten Entscheidungen sicher.</p></div>
+      <div><svg class="ico" aria-hidden="true"><use href="#i-rise"/></svg><h2>Führung wird wirksamer</h2><p>Executive Coaching, auf Wunsch mit Hogan-Diagnostik. Ihre Führungskraft baut ihre Stärken aus und erhöht ihre Wirksamkeit in Kommunikation, Präsenz und Führungsalltag.</p></div>
+      <div><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg><h2>Trennungen mit Respekt</h2><p>Outplacement für einzelne Führungskräfte oder mehrere Betroffene, etwa bei einer Standortschließung, auf Wunsch mit Hogan-Diagnostik. Ein fairer Übergang stärkt auch das Vertrauen derer, die bleiben.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="h-why">
   <div class="wrap b2b-why">
-    <h2 id="h-why">Warum Unternehmen mit mir arbeiten</h2>
+    <div class="why-side">
+      <h2 id="h-why">Warum Unternehmen mit mir arbeiten</h2>
+      <figure class="why-img"><img src="{{r}}assets/b2b-why.jpg" alt="Sorniza Costoff" width="800" height="1000" loading="lazy"></figure>
+    </div>
     <ul class="points">
       <li>über 13 Jahre bei Kienbaum, einer der führenden Personalberatungen Deutschlands, unter anderem als Personalberaterin, Executive &amp; Career Coach und Head of Market Research</li>
       <li>Verantwortung: Mitaufbau des NewPlacement-Bereichs in Berlin, Leitung von Großprojekten, Mitglied im Qualitätszirkel sowie kollegiale Beratung und Intervision</li>
@@ -67,7 +70,8 @@
       </div>
       <div class="field">
         <label for="f-topic">Worum geht es?</label>
-        <select id="f-topic" name="anliegen">
+        <select id="f-topic" name="anliegen" required>
+          <option value="" disabled selected>Bitte auswählen</option>
           <option>Executive Coaching für eine Führungskraft</option>
           <option>Onboarding-Coaching für eine neue Führungskraft</option>
           <option>Outplacement für eine Person</option>

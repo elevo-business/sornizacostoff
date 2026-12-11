@@ -20,7 +20,7 @@
     <div>
       <div class="cta">
         <a class="btn" href="{{cal}}" target="_blank" rel="noopener">Erstgespräch vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="tlink" href="#selbsttest">Selbsttest machen (2 Min.)</a>
+        <a class="btn btn-ghost" href="#selbsttest">Selbsttest machen (2 Min.)</a>
       </div>
       <p class="micro strong" style="margin-top:.9rem">30 Minuten · kostenfrei · vertraulich</p>
     </div>
@@ -51,9 +51,9 @@
   <div class="wrap">
     <h2 id="h-benefits" class="label" style="font-family:var(--f-text);font-size:var(--t-label);margin-bottom:1.4rem">Was Sie mitnehmen</h2>
     <div class="benefits">
-      <div class="benefit"><h3>Sie wissen, welche Richtung passt.</h3><p>Eine Entscheidung, die durchdacht und stimmig ist: aus Ihren Stärken, Ihrer Motivation und dem, was der Markt sucht.</p></div>
-      <div class="benefit"><h3>Sie haben eine Strategie und einen Plan, den Sie umsetzen.</h3><p>Konkrete Schritte für Ihre berufliche Orientierung, den Wechsel, die neue Rolle oder den Führungsalltag, statt guter Vorsätze, die liegen bleiben.</p></div>
-      <div class="benefit"><h3>Sie haben Sparring, wenn es darauf ankommt.</h3><p>Vor dem schwierigen Gespräch oder nach der Absage erreichen Sie mich per WhatsApp oder einen anderen Messenger.</p><p>Sie erhalten eine klare Einschätzung und schnelle Unterstützung, auch im Alltag zwischen unseren Terminen.</p></div>
+      <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><h3>Sie wissen, welche Richtung passt.</h3><p>Eine Entscheidung, die durchdacht und stimmig ist: aus Ihren Stärken, Ihrer Motivation und dem, was der Markt sucht.</p></div>
+      <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg><h3>Sie haben eine Strategie und einen Plan, den Sie umsetzen.</h3><p>Konkrete Schritte für Ihre berufliche Orientierung, den Wechsel, die neue Rolle oder den Führungsalltag, statt guter Vorsätze, die liegen bleiben.</p></div>
+      <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><h3>Sie haben Sparring, wenn es darauf ankommt.</h3><p>Vor dem schwierigen Gespräch oder nach der Absage erreichen Sie mich per WhatsApp oder einen anderen Messenger.</p><p>Sie erhalten eine klare Einschätzung und schnelle Unterstützung, auch im Alltag zwischen unseren Terminen.</p></div>
     </div>
   </div>
 </section>
@@ -65,9 +65,11 @@
     <div class="problem-grid">
       <p class="scene">Sie kommen allein nicht mehr weiter.</p>
       <div class="maybe">
-        <p>Vielleicht analysieren Sie jede Option bis ins Detail und finden keinen Punkt, an dem Sie entscheiden.</p>
-        <p>Vielleicht handeln Sie ohne Pause, verrennen sich und spüren nicht mehr, ob es noch das Richtige ist.</p>
-        <p>Vielleicht stecken Sie emotional so tief drin, dass der klare Blick fehlt.</p>
+        <div class="maybe-cards">
+          <p><svg class="ico" aria-hidden="true"><use href="#i-loop"/></svg>Vielleicht analysieren Sie jede Option bis ins Detail und finden keinen Punkt, an dem Sie entscheiden.</p>
+          <p><svg class="ico" aria-hidden="true"><use href="#i-rush"/></svg>Vielleicht handeln Sie ohne Pause, verrennen sich und spüren nicht mehr, ob es noch das Richtige ist.</p>
+          <p><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Vielleicht stecken Sie emotional so tief drin, dass der klare Blick fehlt.</p>
+        </div>
         <p class="close">Es gibt mehrere Wege, sich im Kreis zu drehen. Gemeinsam finden wir da heraus und klären den besten nächsten Schritt.</p>
       </div>
     </div>
@@ -157,18 +159,27 @@
       <div class="clarity-col">
         <h3><span class="num">1</span> Klarheit in der Schnittmenge</h3>
         <p>Klarheit entsteht dort, wo sich vier Dinge überschneiden: Ihre Kompetenzen, Ihre Motivation, Ihre Erfahrung mit dem Mehrwert, den Sie mitbringen, und das, was Markt und Organisationen heute brauchen. Diese Schnittmenge erarbeiten wir gemeinsam, ausgehend von Ihren Stärken, auf Wunsch mit Hogan-Diagnostik als Datengrundlage.</p>
-        <svg class="venn" viewBox="0 0 400 400" role="img" aria-label="Vier sich überschneidende Kreise: Kompetenzen, Motivation, Erfahrung und Mehrwert, Markt und Organisationen. In der Mitte: Klarheit.">
-          <circle cx="152" cy="152" r="110"/>
-          <circle cx="248" cy="152" r="110"/>
-          <circle cx="152" cy="248" r="110"/>
-          <circle cx="248" cy="248" r="110"/>
-          <text x="104" y="104" text-anchor="middle">Kompetenzen</text>
-          <text x="296" y="104" text-anchor="middle">Motivation</text>
-          <text x="104" y="300" text-anchor="middle"><tspan x="104" dy="0">Erfahrung &amp;</tspan><tspan x="104" dy="18">Mehrwert</tspan></text>
-          <text x="296" y="300" text-anchor="middle"><tspan x="296" dy="0">Markt &amp;</tspan><tspan x="296" dy="18">Organisationen</tspan></text>
-          <circle class="core" cx="200" cy="200" r="38"/>
-          <text class="core-t" x="200" y="206" text-anchor="middle">Klarheit</text>
-        </svg>
+        <div class="venn-wrap">
+          <svg class="venn" viewBox="0 0 440 440" role="img" aria-labelledby="venn-t">
+            <title id="venn-t">Vier sich überschneidende Kreise: Kompetenzen, Motivation, Erfahrung und Mehrwert, Markt und Organisationen. In der Mitte: Klarheit.</title>
+            <circle class="c" cx="172" cy="172" r="112"/>
+            <circle class="c" cx="268" cy="172" r="112"/>
+            <circle class="c" cx="172" cy="268" r="112"/>
+            <circle class="c" cx="268" cy="268" r="112"/>
+            <g class="badge"><circle cx="92" cy="92" r="17"/><text x="92" y="98">1</text></g>
+            <g class="badge"><circle cx="348" cy="92" r="17"/><text x="348" y="98">2</text></g>
+            <g class="badge"><circle cx="92" cy="348" r="17"/><text x="92" y="354">3</text></g>
+            <g class="badge"><circle cx="348" cy="348" r="17"/><text x="348" y="354">4</text></g>
+            <circle class="core" cx="220" cy="220" r="54"/>
+            <text class="core-t" x="220" y="227">Klarheit</text>
+          </svg>
+          <ol class="venn-legend">
+            <li><span>1</span>Ihre Kompetenzen</li>
+            <li><span>2</span>Ihre Motivation</li>
+            <li><span>3</span>Ihre Erfahrung mit dem Mehrwert, den Sie mitbringen</li>
+            <li><span>4</span>Das, was Markt und Organisationen heute brauchen</li>
+          </ol>
+        </div>
       </div>
       <div class="clarity-col">
         <h3><span class="num">2</span> Umsetzung mit Strategie</h3>
@@ -219,6 +230,7 @@
 <!-- 3.8 SELBSTTEST (Kapitel 6) -->
 <section class="sec on-mist" id="selbsttest" aria-labelledby="h-test">
   <div class="wrap test">
+    <figure class="test-img"><img src="{{r}}assets/test.jpg" alt="Sorniza Costoff in ihrem Büro" width="1400" height="932" loading="lazy"></figure>
     <div class="test-intro">
       <h2 id="h-test" class="statement" style="max-width:none">Welche Begleitung passt zu Ihnen?</h2>
       <p class="lead">Sechs kurze Fragen, zwei Minuten. Am Ende sehen Sie, welche Begleitung zu Ihrer Situation passt.</p>
@@ -234,9 +246,9 @@
   <div class="wrap">
     <div class="sec-head"><h2 id="h-steps">So läuft die Zusammenarbeit ab.</h2></div>
     <ol class="steps">
-      <li><span class="n">1</span><h3>Erstgespräch</h3><p>In 30 Minuten klären wir, wo Sie stehen und was Sie erreichen wollen.</p><p>Am Ende sage ich Ihnen offen, ob und wie ich Sie unterstützen kann.</p></li>
-      <li><span class="n">2</span><h3>Analyse und Ziel</h3><p>Wir sortieren, was Sie mitbringen, was Sie antreibt und was Ihre Situation verlangt. Auf Wunsch ergänze ich das mit einem Hogan Assessment.</p><p>Daraus entsteht ein Plan mit konkreten Schritten.</p></li>
-      <li><span class="n">3</span><h3>Umsetzung und Begleitung</h3><p>Am Anfang treffen wir uns wöchentlich oder alle zwei Wochen, online oder vor Ort in Berlin (nach Absprache auch sonntagabends).</p><p>Je weiter wir kommen, desto mehr zählt der Alltag: das, was zwischen den Sitzungen passiert. Dann genügen oft Termine alle drei Wochen. Die Begleitung erstreckt sich dafür über einen längeren Zeitraum.</p><p>Wenn es brennt, erreichen Sie mich auch zwischen den Terminen per Messenger.</p></li>
+      <li><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg><h3>Erstgespräch</h3><p>In 30 Minuten klären wir, wo Sie stehen und was Sie erreichen wollen.</p><p>Am Ende sage ich Ihnen offen, ob und wie ich Sie unterstützen kann.</p></li>
+      <li><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><h3>Analyse und Ziel</h3><p>Wir sortieren, was Sie mitbringen, was Sie antreibt und was Ihre Situation verlangt. Auf Wunsch ergänze ich das mit einem Hogan Assessment.</p><p>Daraus entsteht ein Plan mit konkreten Schritten.</p></li>
+      <li><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="#i-steps"/></svg><h3>Umsetzung und Begleitung</h3><p>Am Anfang treffen wir uns wöchentlich oder alle zwei Wochen, online oder vor Ort in Berlin (nach Absprache auch sonntagabends).</p><p>Je weiter wir kommen, desto mehr zählt der Alltag: das, was zwischen den Sitzungen passiert. Dann genügen oft Termine alle drei Wochen. Die Begleitung erstreckt sich dafür über einen längeren Zeitraum.</p><p>Wenn es brennt, erreichen Sie mich auch zwischen den Terminen per Messenger.</p></li>
     </ol>
     <div class="cta-row">
       <p class="micro strong">30 Minuten · kostenfrei · vertraulich</p>
@@ -252,15 +264,15 @@
     <div class="voices-cards" tabindex="0" aria-label="Kundenstimmen">
       <figure class="vc">
         <blockquote><p>Ich schreibe nur selten Empfehlungen, aber die Arbeit mit Frau Costoff verdient eine. Ich bin auf sie über einen Kollegen aufmerksam geworden, der sehr angetan von ihrer Begleitung war. Nach einer langen Zeit in meiner vorherigen Tätigkeit hatte ich das Gefühl, etwas ganz Neues als Führungskraft machen zu wollen. Frau Costoff und ich haben gemeinsam geschaut, wo meine Interessen liegen, welche Branchen für mich in Frage kommen und was ich ganz sicher nicht mehr will. Wir haben Ziele erarbeitet und den Wechsel vorbereitet. Heute bin ich erfolgreich als Gesamtverkaufsleiter einer Bäckereikette tätig, fühle mich in meiner Rolle weiterhin sicher und motiviert.</p></blockquote>
-        <figcaption><b>J. Jätz</b>, Gesamtverkaufsleiter</figcaption>
+        <figcaption><span class="ini" aria-hidden="true">J</span><span><b>J. Jätz</b>, Gesamtverkaufsleiter</span></figcaption>
       </figure>
       <figure class="vc">
         <blockquote><p>Aufgrund einer herausfordernden persönlichen Situation musste ich in meiner Firma eine Durchsetzungsstrategie und Gehaltsanpassung verlangen. Die Verhandlungsvorbereitung mit Frau Costoff war an dieser Stelle unbezahlbar. Nicht nur hatte ich die direkte konkrete sachliche und systematische Unterstützung im Gespräch parat – ich habe auch viel von dem emotionalen Ballast loswerden können und selbst feststellen müssen, dass mein Wert für das Unternehmen höher war als ich selbst dachte.</p></blockquote>
-        <figcaption><b>M. Czech</b>, Teamleiter IT</figcaption>
+        <figcaption><span class="ini" aria-hidden="true">M</span><span><b>M. Czech</b>, Teamleiter IT</span></figcaption>
       </figure>
       <figure class="vc">
         <blockquote><p>Die wahrscheinlich schwerste Aufgabe im Unternehmertum ist die Personalführung. Allen Mitarbeitern gerecht zu werden und dabei die wirtschaftlichen Interessen der Firma zu wahren, ist ein Drahtseilakt. Frau Costoff ist seit Jahren eine verlässliche Sparringspartnerin in personellen Krisen und Höhepunkten. Ich wende mich an sie hinsichtlich der strategischen Ausrichtung von Prämienmodellen und Jobprofilen, und auch dann, wenn anspruchsvollere Personalgespräche anstehen.</p></blockquote>
-        <figcaption><b>D. Toschmakov</b>, Geschäftsführerin, Unternehmerin</figcaption>
+        <figcaption><span class="ini" aria-hidden="true">D</span><span><b>D. Toschmakov</b>, Geschäftsführerin, Unternehmerin</span></figcaption>
       </figure>
     </div>
   </div>
@@ -288,7 +300,7 @@
       <h2 id="h-about">Ich kenne beide Seiten des Tisches.</h2>
       <p>Über 13 Jahre war ich bei Kienbaum. Als Personalberaterin habe ich Kandidaten für Führungspositionen ausgewählt. Ich weiß also, wie Unternehmen auf Sie schauen.</p>
       <p>Als Diplom-Psychologin sehe ich zugleich, was innen passiert: welche Muster eine Entscheidung blockieren und was Sie wirklich antreibt. Mehr als 400 Entscheider, Executives und High Professionals habe ich in über 16 Jahren begleitet.</p>
-      <div class="sign"><span class="hand" aria-hidden="true">Sorniza Costoff</span><small>Sorniza Costoff · Diplom-Psychologin, Karriereberaterin und Executive Coach</small></div>
+      <div class="sign"><span class="hand" aria-hidden="true">Sorniza Costoff</span><small>Diplom-Psychologin, Karriereberaterin und Executive Coach</small></div>
       <div><a class="tlink" href="{{r}}uber-uns/">Mehr über meinen Werdegang und meine Methoden →</a></div>
     </div>
   </div>
@@ -297,7 +309,10 @@
 <!-- 3.13 FAQ -->
 <section class="sec on-white" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
-    <h2 id="h-faq">Häufige Fragen</h2>
+    <div class="faq-side">
+      <h2 id="h-faq">Häufige Fragen</h2>
+      <figure class="faq-img"><img src="{{r}}assets/faq.jpg" alt="Sorniza Costoff" width="800" height="1000" loading="lazy"></figure>
+    </div>
     <div class="faq">
       <details>
         <summary>Was passiert im Erstgespräch?</summary>
