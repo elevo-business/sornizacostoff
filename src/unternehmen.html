@@ -13,7 +13,7 @@
       <p class="lead">Ein neuer Start, eine wachsende Verantwortung, eine Trennung: In diesen Übergängen entscheidet sich, ob eine Führungskraft wirksam wird und wie Ihr Unternehmen wahrgenommen wird, intern und am Markt.</p>
       <p>Ich begleite Ihre Führungskräfte sowie Expertinnen und Experten durch diese Phasen. Professionell, vertraulich und exklusiv im Einzelmandat.</p>
       <p class="micro strong">Online und vor Ort in Berlin</p>
-      <div class="cta"><a class="btn" href="#anfrage">Unverbindliches Gespräch vereinbaren <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="cta"><a class="btn" href="{{cal}}" target="_blank" rel="noopener">Unverbindliches Gespräch vereinbaren <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
     <figure class="offer-img wide"><img src="{{r}}assets/unternehmen.jpg" alt="Sorniza Costoff im Gespräch" width="1600" height="1420" fetchpriority="high"></figure>
   </div>
@@ -58,36 +58,15 @@
       <div class="me"><img src="{{r}}assets/contact.jpg" alt="Sorniza Costoff" width="400" height="400" loading="lazy"><span><b>Sorniza Costoff</b>Diplom-Psychologin, Karriereberaterin und Executive Coach</span></div>
     </div>
 
-    <form class="req" id="req" data-access-key="" novalidate>
-      <h3>Anfrage für Unternehmen</h3>
-      <div class="row2">
-        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-role">Funktion und Unternehmen</label><input id="f-role" name="funktion_unternehmen" autocomplete="organization" required></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-tel">Telefon (optional)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="field">
-        <label for="f-topic">Worum geht es?</label>
-        <select id="f-topic" name="anliegen" required>
-          <option value="" disabled selected>Bitte auswählen</option>
-          <option>Executive Coaching für eine Führungskraft</option>
-          <option>Onboarding-Coaching für eine neue Führungskraft</option>
-          <option>Outplacement für eine Person</option>
-          <option>Outplacement für mehrere Betroffene</option>
-          <option>Noch offen, ich möchte mich beraten lassen</option>
-        </select>
-      </div>
-      <div class="field"><label for="f-msg">Ihr Anliegen in ein paar Sätzen</label><textarea id="f-msg" name="nachricht" placeholder="Zum Beispiel: Wir besetzen eine Bereichsleitung neu und möchten den Start in der neuen Rolle begleiten."></textarea></div>
-      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent" for="f-ok"><input id="f-ok" type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. Mehr dazu in der <a href="{{r}}datenschutz/">Datenschutzerklärung</a>.</span></label>
-      <div class="cta">
-        <button class="btn" type="submit">Anfrage senden <span class="arrow" aria-hidden="true">→</span></button>
-      </div>
+    <div class="contact-card">
+      <h3 class="cc-title">Gespräch für Ihr Unternehmen</h3>
+      <div><a class="btn" href="{{cal}}" target="_blank" rel="noopener">Unverbindliches Gespräch vereinbaren <span class="arrow" aria-hidden="true">→</span></a></div>
+      <dl class="contact-dl">
+        <dt>E-Mail</dt><dd><a href="mailto:contact@costoff.de">contact@costoff.de</a></dd>
+        <dt>Ort</dt><dd>Online und in Berlin</dd>
+      </dl>
       <p class="micro strong">Sie erhalten eine persönliche Antwort.</p>
-      <div class="form-msg" id="form-msg" role="status" hidden></div>
-    </form>
+    </div>
   </div>
 </section>
 </main>

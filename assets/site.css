@@ -718,3 +718,6 @@ form.req .micro.strong { color: var(--ink); }
   .venn-legend { grid-template-columns: 1fr 1fr; gap: .8rem 1.6rem; width: 100%; }
 }
 .fact b { hyphens: manual; }
+
+.contact-card .cc-title { font-weight: 400; font-size: clamp(1.5rem, 1.2rem + .8vw, 2rem); color: var(--on-night); }
+.contact-card .cc-text { color: var(--on-night-soft); }

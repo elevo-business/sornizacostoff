@@ -80,48 +80,6 @@
     sync();
   });
 
-  /* ---------- Form "Anfrage für Unternehmen" (Web3Forms; key in data-access-key) ---------- */
-  const form = document.getElementById("req");
-  if (form) {
-    const msg = document.getElementById("form-msg");
-    const show = (title, text, err) => {
-      msg.innerHTML = "";
-      const b = document.createElement("b"); b.textContent = title;
-      msg.append(b, document.createTextNode(text));
-      msg.classList.toggle("err", !!err);
-      msg.hidden = false;
-    };
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      const bad = [...form.querySelectorAll("[required]")].find(el => !el.checkValidity());
-      if (bad) { bad.focus(); if (bad.reportValidity) bad.reportValidity(); return; }
-      const key = form.dataset.accessKey;
-      if (!key) {
-        show("Das Formular wird gerade eingerichtet.", " Ihre Anfrage wurde noch nicht versendet. Bitte schreiben Sie mir direkt an contact@costoff.de.", true);
-        return;
-      }
-      const data = Object.fromEntries(new FormData(form));
-      if (data.botcheck) return;
-      const btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: key, subject: `Anfrage für Unternehmen über costoff.de: ${data.anliegen}`, from_name: "costoff.de", ...data })
-        });
-        const out = await res.json();
-        if (!res.ok || !out.success) throw new Error(out.message || res.status);
-        form.reset();
-        show("Vielen Dank für Ihre Anfrage.", " Sie erhalten eine persönliche Antwort.");
-      } catch (err) {
-        show("Das hat leider nicht geklappt.", " Bitte versuchen Sie es noch einmal oder schreiben Sie mir direkt an contact@costoff.de.", true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  }
-
   /* ---------- Self-test (Kapitel 6) ----------
      PLATZHALTER: Fragen, Punkte und Ergebnistexte werden durch den Prototyp von
      Sorniza Costoff ersetzt. Die Ergebnisse heißen wie die vier Stationen. */
