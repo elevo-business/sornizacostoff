@@ -284,6 +284,7 @@ section { scroll-margin-top: 90px; }
 .result h3 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 400; line-height: 1.08; }
 .result p { color: var(--ink-soft); }
 .result .fit b { color: var(--ink); font-weight: 600; }
+.result .q-box { color: var(--ink); padding: .9rem 1.1rem; border-left: 3px solid var(--gold-deep); background: color-mix(in srgb, var(--gold-deep) 7%, transparent); }
 @media (max-width: 860px) { .quiz { min-height: 0; } }
 
 /* Steps: a real sequence */
