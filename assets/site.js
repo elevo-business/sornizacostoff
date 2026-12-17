@@ -81,108 +81,144 @@
   });
 
   /* ---------- Self-test (Kapitel 6) ----------
-     PLATZHALTER: Fragen, Punkte und Ergebnistexte werden durch den Prototyp von
-     Sorniza Costoff ersetzt. Die Ergebnisse heißen wie die vier Stationen. */
+     Fragen, Punkte, Auswertung und Ergebnistexte wörtlich aus dem Prototyp von
+     Sorniza Costoff (Selbsttest_costoff.html). Es wird nichts gespeichert.
+     Themen: K = Karriere-Coaching, B = Bewerbungstraining & Outplacement, O = Onboarding,
+     X = Executive Coaching. Q = Punkte für das Thema aus Frage 1. "OTHER" in Frage 1
+     führt direkt zum Hinweis für Unternehmen und nahestehende Personen. */
   const quiz = document.getElementById("quiz");
   if (!quiz) return;
   const CAL = quiz.dataset.cal;
   const ROOT = quiz.dataset.root || "./";
-  const P = {
-    A: { name: "Auf der Suche nach Richtung", offer: "Karriere-Coaching", href: "karriere-coaching/",
-         text: "Wir finden heraus, welcher nächste Schritt wirklich zu Ihnen passt und wie Sie ihn erreichen." },
-    B: { name: "Rund um die Trennung", offer: "Bewerbungstraining & Outplacement", href: "karriere-coaching/bewerbungstraining-akut/",
-         text: "Wir bringen Lebenslauf, LinkedIn, Vorstellungsgespräch und Gehaltsverhandlung auf den Punkt. Damit Sie zügig weiterkommen und nicht unter Wert unterschreiben." },
-    C: { name: "Start in die neue Rolle", offer: "Onboarding", href: "onboarding-coaching/",
-         text: "Wir bereiten die ersten 100 Tage gezielt vor, besprechen knifflige Situationen, erarbeiten Ziele und eine Netzwerkstrategie und begleiten Sie sicher durch die Probezeit." },
-    D: { name: "Mitten in der Führung", offer: "Executive Coaching", href: "fuehrungskraeftecoaching/",
-         text: "Wir setzen bei Ihren Stärken an und bauen sie aus: in Kommunikation, Präsenz, Selbst- und Stressmanagement." },
-    N: { name: "Im Moment brauchen Sie kein Coaching",
-         text: "Ihre Antworten klingen nach Klarheit und Tatkraft. Wenn sich das ändert, machen Sie den Test einfach noch einmal." }
-  };
   const Q = [
-    { q: "Wie würden Sie Ihre berufliche Situation gerade beschreiben?", a: [
-      ["Ich bin im Job, aber zunehmend unzufrieden.", { A: 3 }],
-      ["Mein Job endet oder ist bereits beendet.", { B: 3 }],
-      ["Ich habe eine neue Position zugesagt oder starte bald.", { C: 3 }],
-      ["Ich führe und will wirksamer führen.", { D: 3 }],
-      ["Eigentlich läuft alles gut. Ich will mich nur orientieren.", { N: 3 }] ] },
-    { q: "Wie lange beschäftigt Sie das Thema schon?", a: [
-      ["Erst seit Kurzem.", { N: 1 }],
-      ["Seit einigen Monaten.", { A: 1, D: 1 }],
-      ["Es kommt immer wieder, egal was ich versuche.", { D: 2, A: 1 }],
-      ["Es ist akut, jetzt muss etwas passieren.", { B: 2, C: 1 }] ] },
-    { q: "Was passiert, wenn Sie an das Thema denken?", a: [
-      ["Ich gehe es an, sobald ich Zeit habe.", { N: 2 }],
-      ["Ich schiebe es vor mir her.", { A: 2, D: 1 }],
-      ["Ich frage mich, ob es diesmal klappt.", { C: 2, B: 1 }],
-      ["Ich weiß nicht, wo ich anfangen soll.", { A: 2, B: 1 }] ] },
-    { q: "Wie gut setzen Sie Ihre Vorhaben gerade um?", a: [
-      ["Gut, mir fehlt nur die Richtung.", { A: 2 }],
-      ["Ich weiß, was zu tun wäre, komme aber nicht ins Tun.", { D: 2, A: 1 }],
-      ["Mir fehlt das Handwerkszeug, etwa für Lebenslauf oder Gespräche.", { B: 2 }],
-      ["Gut. Ich brauche eigentlich keine Unterstützung.", { N: 2 }] ] },
-    { q: "Wie stark ist der Druck gerade?", a: [
-      ["Kaum spürbar.", { N: 2 }],
-      ["Spürbar, aber im Griff.", { A: 1, D: 1 }],
-      ["Hoch. Er kostet mich Schlaf oder Energie.", { D: 2, B: 1 }],
-      ["Sehr hoch. Es gibt eine Frist.", { B: 2, C: 1 }] ] },
-    { q: "Welche Unterstützung wünschen Sie sich am meisten?", a: [
-      ["Eine fundierte Analyse meiner Stärken und Motive.", { A: 2 }],
-      ["Eine Strategie für Bewerbung, Profil und Netzwerk.", { B: 2, A: 1 }],
-      ["Einen Sparringspartner für die ersten Monate.", { C: 2 }],
-      ["Konkrete Arbeit an meinen Führungsthemen.", { D: 2 }],
-      ["Eigentlich nur einen kurzen Impuls.", { N: 2 }] ] }
+    { t: "Was beschreibt Ihre Situation am besten?", o: [
+      ["Ich will mich verändern, weiß aber noch nicht wohin.", { K: 3 }],
+      ["Mein Job endet, oder eine Trennung steht im Raum.", { B: 3 }],
+      ["Ich habe eine neue Rolle zugesagt oder starte bald.", { O: 3 }],
+      ["Ich bin in meiner Führungsrolle und will wirksamer führen.", { X: 3 }],
+      ["Ich suche Unterstützung für jemand anderen: für Mitarbeitende oder eine nahestehende Person.", "OTHER"] ] },
+    { t: "Wie klar ist Ihr Ziel?", o: [
+      ["Ich habe noch keine klare Richtung.", { K: 2 }],
+      ["Ich habe zwei oder drei Optionen und kann mich nicht entscheiden.", { K: 2 }],
+      ["Das Ziel ist klar, mir fehlt der Weg dorthin.", { B: 1, Q: 1 }],
+      ["Ziel und Weg sind klar, mir fehlt die Umsetzungskraft.", { Q: 2 }],
+      ["Ich setze um, aber die Ergebnisse sind nicht so, wie ich sie mir wünsche.", { Q: 2 }] ] },
+    { t: "Was wünschen Sie sich von Ihrem Coach?", o: [
+      ["Klare Orientierung, wohin die Reise geht.", { K: 2 }],
+      ["Eine Strategie und konkretes Know-how für die Umsetzung.", { B: 1, Q: 1 }],
+      ["Jemanden, der mich in der neuen Rolle begleitet und mir den Rücken stärkt.", { O: 2 }],
+      ["Einen ehrlichen Spiegel für meine Wirkung und meine Muster.", { X: 2 }],
+      ["Schnelle, praktische Hilfe, wenn es im Alltag brennt.", { Q: 1 }],
+      ["Von allem etwas.", { Q: 1 }] ] },
+    { t: "Was hält Sie am meisten auf?", o: [
+      ["Ich weiß nicht genau, was ich wirklich will.", { K: 2 }],
+      ["Ich weiß nicht, wie ich am Markt ankomme.", { B: 2 }],
+      ["Ich weiß nicht, wie ich strategisch am besten vorgehe.", { B: 1, K: 1 }],
+      ["Ein Muster, das sich immer wiederholt.", { X: 2 }],
+      ["Vor allem fehlen mir Zeit und Energie.", { Q: 1 }],
+      ["Ich weiß noch nicht, wie ich in der neuen Rolle meinen Platz finde.", { O: 2 }],
+      ["Ich weiß es nicht genau.", { Q: 1 }] ] },
+    { t: "Wie sicher fühlen Sie sich in Ihrer aktuellen Rolle?", o: [
+      ["Sicher, aber es gibt Spannungen.", { X: 1, K: 1 }],
+      ["Meine Position ist unsicher.", { K: 1, B: 1 }],
+      ["Ich habe meine Position verloren.", { B: 3 }],
+      ["Ich bin gerade neu in der Position und fühle mich noch unsicher.", { O: 3 }] ] },
+    { t: "Was soll nach der Begleitung anders sein?", o: [
+      ["Ich habe Klarheit gewonnen.", { K: 2 }],
+      ["Ich habe eine Entscheidung getroffen, hinter der ich stehe.", { K: 2 }],
+      ["Ich habe einen neuen Vertrag.", { B: 2 }],
+      ["Ich bin in der neuen Rolle sicher angekommen.", { O: 2 }],
+      ["Ich führe wirksamer, ohne mehr Stunden zu arbeiten.", { X: 2 }] ] }
   ];
-  let step = -1, picks = [];
-  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const head = (label, pct) => `<div class="quiz-top"><span>${label}</span><b>${pct}&nbsp;%</b></div><div class="bar"><i style="width:${pct}%"></i></div>`;
-  const calFor = r => `${CAL}?a1=${encodeURIComponent(`Selbsttest: ${r.name}`)}`;
+  const R = {
+    K: ["Karriere-Coaching", "Sie spüren, dass sich etwas ändern muss, und suchen Ihre Richtung. Im Karriere-Coaching klären wir, was Sie wirklich antreibt, welche Optionen zu Ihnen passen und welche am Markt funktionieren. Am Ende steht eine Entscheidung, hinter der Sie stehen, und ein Plan, um sie umzusetzen.",
+      "So arbeiten wir im Programm „Auf der Suche nach Richtung“: mit gründlicher Analyse, auf Wunsch mit Hogan-Persönlichkeitsdiagnostik, und mit einer Strategie für die Umsetzung."],
+    B: ["Bewerbungstraining & Outplacement", "Sie wissen, wohin Sie wollen, oder müssen schnell wieder Fuß fassen. Wir schärfen Ihr Profil, entwickeln eine Strategie für Ihre Bewerbung und bereiten Sie auf Gespräche und Verhandlungen vor. Wenn Ihr Arbeitgeber ein Outplacement anbietet, kann er die Kosten übernehmen.",
+      "So arbeiten wir im Programm „Rund um die Trennung“: von der Standortbestimmung und Positionierung über Unterlagen und LinkedIn bis zur Vorbereitung auf Gespräche und Verhandlungen, auf Wunsch mit Hogan-Persönlichkeitsdiagnostik."],
+    O: ["Onboarding", "Die neue Rolle steht an oder hat gerade begonnen. In den ersten Monaten entscheidet sich viel: wie Sie wahrgenommen werden, welche Allianzen entstehen und wo Sie wirksam werden.",
+      "So arbeiten wir im Programm „Start in die neue Rolle“: Ich begleite Sie über die ersten 100 Tage und durch die Probezeit."],
+    X: ["Executive Coaching", "Sie wollen bewusster Einfluss nehmen, Ihre Ressourcen gezielter einsetzen und nachhaltige Ergebnisse erzielen, ohne mehr Stunden zu arbeiten. Wir setzen bei Ihren Stärken an und bauen sie aus: in Kommunikation, Präsenz, Selbst- und Stressmanagement. Muster, die Sie Kraft kosten, machen wir sichtbar und entwickeln neue Handlungsoptionen. So erweitern Sie Ihr Verhaltensrepertoire.",
+      "So arbeiten wir im Programm „Mitten in der Führung“: an Ihren konkreten Führungssituationen, auf Wunsch mit Hogan-Persönlichkeitsdiagnostik als Grundlage."]
+  };
+  const T = { K: ["Auf der Suche nach Richtung", "„Ich will etwas ändern, weiß aber nicht, was.“"], B: ["Rund um die Trennung", "„Mein Job endet.“"], O: ["Start in die neue Rolle", "„Die Zusage ist da.“"], X: ["Mitten in der Führung", "„Ich will wirksamer führen.“"] };
+  const W = "Zwischen den Sitzungen erreichen Sie mich per WhatsApp oder einen anderen Messenger, nach jeder Sitzung erhalten Sie eine schriftliche Zusammenfassung.";
+  const WISH = ["Sie wünschen sich Orientierung. Im Erstgespräch schauen wir als Erstes, wohin Ihre Reise gehen kann.", "Sie wünschen sich Strategie und Know-how für die Umsetzung. Ich kenne die Auswahl von Führungskräften von der anderen Seite des Tisches und weiß, was wirkt.", "Sie wünschen sich Rückhalt in der neuen Rolle. Zwischen den Sitzungen erreichen Sie mich per WhatsApp oder einen anderen Messenger.", "Sie wünschen sich einen ehrlichen Spiegel. Den bekommen Sie, direkt und wertschätzend.", "Sie wünschen sich schnelle Hilfe im Alltag. Genau dafür gibt es die Begleitung per WhatsApp oder einen anderen Messenger zwischen den Sitzungen.", "Sie wünschen sich von allem etwas. Genau so arbeite ich: Ich verbinde psychologische Tiefe mit Strategie und begleite Sie bis in den Alltag."];
+  const L = "ABCDEFG", ORDER = ["K", "B", "O", "X"], Q1C = ["K", "B", "O", "X"];
+  const HREF = { K: "karriere-coaching/", B: "karriere-coaching/bewerbungstraining-akut/", O: "onboarding-coaching/", X: "fuehrungskraeftecoaching/" };
 
-  function intro() {
-    quiz.innerHTML = `${head("Selbsttest", 0)}
-      <h3>Sechs kurze Fragen zu Ihrer beruflichen Situation.</h3>
-      <p class="muted">Antworten Sie aus dem Bauch heraus. Es gibt keine richtigen oder falschen Antworten. Ihre Antworten bleiben in Ihrem Browser.</p>
-      <div><button class="btn" type="button" id="q-start">Test starten <span class="arrow" aria-hidden="true">→</span></button></div>`;
-    quiz.querySelector("#q-start").onclick = () => { step = 0; render(); };
+  let step = 0;
+  const a = Array(Q.length).fill(null);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const head = (label, pct) => `<div class="quiz-top"><span>${label}</span><b>${pct}&nbsp;%</b></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  const toTop = () => { if (quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); };
+  const restart = () => { a.fill(null); step = 0; render(); toTop(); };
+
+  function score() {
+    const s = { K: 0, B: 0, O: 0, X: 0 }; const q1 = Q1C[a[0]];
+    Q.forEach((q, n) => { const v = q.o[a[n]][1]; for (const k in v) s[k === "Q" ? q1 : k] += v[k]; });
+    const best = Math.max(...ORDER.map(c => s[c])); const tied = ORDER.filter(c => s[c] === best);
+    return { s, main: tied.includes(q1) ? q1 : tied[0] };
   }
+
   function render() {
-    if (step >= Q.length) return result();
     const item = Q[step];
     quiz.innerHTML = `${head(`Frage ${step + 1} von ${Q.length}`, Math.round(step / Q.length * 100))}
-      <h3>${esc(item.q)}</h3>
+      <h3>${esc(item.t)}</h3>
       <div class="answers" role="group" aria-label="Antworten">
-        ${item.a.map((a, i) => `<button type="button" class="answer" data-i="${i}" aria-pressed="${picks[step] === i}">${esc(a[0])}</button>`).join("")}
+        ${item.o.map((o, k) => `<button type="button" class="answer" data-k="${k}" aria-pressed="${a[step] === k}">${esc(o[0])}</button>`).join("")}
       </div>
       <div class="quiz-nav"><button type="button" class="linkbtn" id="q-back" ${step === 0 ? "disabled" : ""}>← Zurück</button><button type="button" class="linkbtn" id="q-reset">Neu beginnen</button></div>`;
     quiz.querySelectorAll(".answer").forEach(b => b.onclick = () => {
-      picks[step] = +b.dataset.i;
+      a[step] = +b.dataset.k;
       quiz.querySelectorAll(".answer").forEach(x => x.setAttribute("aria-pressed", x === b));
-      setTimeout(() => { step++; render(); }, 240);
+      setTimeout(() => {
+        if (step === 0 && Q[0].o[a[0]][1] === "OTHER") other();
+        else if (step < Q.length - 1) { step++; render(); }
+        else result();
+        toTop();
+      }, 240);
     });
     quiz.querySelector("#q-back").onclick = () => { if (step > 0) { step--; render(); } };
-    quiz.querySelector("#q-reset").onclick = () => { step = -1; picks = []; intro(); };
+    quiz.querySelector("#q-reset").onclick = restart;
   }
+
   function result() {
-    const score = { A: 0, B: 0, C: 0, D: 0, N: 0 };
-    picks.forEach((p, i) => { const w = Q[i].a[p][1]; for (const k in w) score[k] += w[k]; });
-    const order = ["A", "B", "C", "D"].sort((a, b) => score[b] - score[a]);
-    const none = score.N >= 6 && score.N > score[order[0]];
-    const best = none ? P.N : P[order[0]];
+    const { main } = score(); const r = R[main];
+    const calUrl = `${CAL}?a1=${encodeURIComponent("Selbsttest: " + T[main][0] + " · Wunsch " + L[a[2]])}`;
     quiz.innerHTML = `${head("Ihr Ergebnis", 100)}
       <div class="result">
-        <p class="label">${none ? "Ehrliche Einschätzung" : "Ihre Station"}</p>
-        <h3>${esc(best.name)}</h3>
-        ${best.offer ? `<p class="micro strong">Passende Begleitung: ${esc(best.offer)}</p>` : ""}
-        <p>${esc(best.text)}</p>
-        <p class="micro">Ihr Ergebnis ist eine gute Grundlage für das Erstgespräch.</p>
+        <p class="micro strong">Vielen Dank fürs Ausfüllen. Hier ist Ihr Ergebnis:</p>
+        <p class="label">${esc(T[main][0])}</p>
+        <h3>${esc(T[main][1])}</h3>
+        <p>${esc(r[1])}</p>
+        <p class="q-box">${esc(WISH[a[2]])}</p>
+        ${a[1] === 3 ? `<p class="q-box">Sie scheinen nah an Ihrem Ziel zu sein. Vielleicht braucht es bis dahin gar nicht mehr viel.</p>` : ""}
+        <p class="fit"><b>${esc(r[2])}</b> ${esc(W)}</p>
+        <p>Im kostenfreien und vertraulichen Erstgespräch erhalten Sie erste Impulse und ein erstes Sparring zu Ihrer Situation.</p>
         <div class="cta">
-          <a class="btn" href="${calFor(best)}" target="_blank" rel="noopener">Erstgespräch vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
-          ${best.href ? `<a class="tlink" href="${ROOT}${best.href}">Mehr zu ${esc(best.offer)}</a>` : ""}
+          <a class="btn" href="${esc(calUrl)}" target="_blank" rel="noopener">Erstgespräch zu Ihrem Ergebnis vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="tlink" href="${ROOT}${HREF[main]}">Mehr zu ${esc(r[0])}</a>
         </div>
-        <div class="quiz-nav"><button type="button" class="linkbtn" id="q-back">← Letzte Frage ändern</button><button type="button" class="linkbtn" id="q-reset">Neu beginnen</button></div>
+        <p class="micro strong">30 Minuten · kostenfrei · vertraulich</p>
+        <div class="quiz-nav"><button type="button" class="linkbtn" id="q-back">← Letzte Frage ändern</button><button type="button" class="linkbtn" id="q-reset">Test neu starten</button></div>
       </div>`;
     quiz.querySelector("#q-back").onclick = () => { step = Q.length - 1; render(); };
-    quiz.querySelector("#q-reset").onclick = () => { step = -1; picks = []; intro(); };
+    quiz.querySelector("#q-reset").onclick = restart;
   }
-  intro();
+
+  function other() {
+    quiz.innerHTML = `${head("Ihr Ergebnis", 100)}
+      <div class="result">
+        <p class="micro strong">Vielen Dank fürs Ausfüllen.</p>
+        <h3>Schön, dass Sie an andere denken</h3>
+        <p>Für Unternehmen begleite ich Führungskräfte sowie Expertinnen und Experten in Veränderung: im Outplacement, beim Onboarding in eine neue Rolle und im Executive Coaching. Professionell, vertraulich und exklusiv im Einzelmandat.</p>
+        <p class="q-box">Sie denken an eine nahestehende Person? Geben Sie diese Seite gern weiter. Das Erstgespräch ist kostenfrei und vertraulich, und die Person entscheidet selbst.</p>
+        <div class="cta"><a class="btn" href="${ROOT}outplacement-unternehmen/">Angebote für Unternehmen <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="quiz-nav"><button type="button" class="linkbtn" id="q-back">← Zurück</button><button type="button" class="linkbtn" id="q-reset">Test neu starten</button></div>
+      </div>`;
+    quiz.querySelector("#q-back").onclick = () => { step = 0; render(); };
+    quiz.querySelector("#q-reset").onclick = restart;
+  }
+
+  render();
 })();
