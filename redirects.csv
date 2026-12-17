@@ -1,4 +1,6 @@
 # Weiterleitungen (301) alter costoff.de-Adressen auf die neue Seite – einzige Quelle.
+# Lebenslauf-Optimierung und Bewerbung über Personalberater sind wieder eigene Seiten (Search Console)
+# und stehen deshalb nur noch mit ihrer /de/-Variante hier.
 # Spalten: alt,neu,hinweis
 #   alt     alte Adresse ohne abschließenden / (der Build legt die Variante mit / automatisch an)
 #   neu     Ziel: eine Seite der neuen Website (mit abschließendem /), optional mit #Abschnitt
@@ -16,8 +18,6 @@
 # optimizatsiya-na-cv, podgotovka-za-intervyu, asesmen-tsentar, analiz-na-potentsiala-s-hogan,
 # pregovori-za-zaplata, kandidatstvane-chrez-rekrutyor.
 alt,neu,hinweis
-/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung,/karriere-coaching/bewerbungstraining-akut/,
-/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater,/karriere-coaching/bewerbungstraining-akut/,
 /karriere-coaching/bewerbungstraining-akut/vorbereitung-gehaltsverhandlung,/karriere-coaching/bewerbungstraining-akut/,
 /karriere-coaching/bewerbungstraining-akut/vorbereitung-bewerbungsgespraech,/karriere-coaching/bewerbungstraining-akut/,
 /karriere-coaching/bewerbungstraining-akut/vorbereitung-assessment-center,/karriere-coaching/bewerbungstraining-akut/#assessment-center,
@@ -40,8 +40,8 @@ alt,neu,hinweis
 /de/fuehrungskraeftecoaching/potenzialanalyse,/fuehrungskraeftecoaching/potenzialanalyse/,
 /de/karriere-coaching,/karriere-coaching/,
 /de/karriere-coaching/bewerbungstraining-akut,/karriere-coaching/bewerbungstraining-akut/,
-/de/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung,/karriere-coaching/bewerbungstraining-akut/,
-/de/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung,/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung/,
+/de/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater,/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater/,
 /de/karriere-coaching/bewerbungstraining-akut/vorbereitung-gehaltsverhandlung,/karriere-coaching/bewerbungstraining-akut/,
 /de/karriere-coaching/bewerbungstraining-akut/vorbereitung-bewerbungsgespraech,/karriere-coaching/bewerbungstraining-akut/,
 /de/karriere-coaching/bewerbungstraining-akut/vorbereitung-assessment-center,/karriere-coaching/bewerbungstraining-akut/#assessment-center,

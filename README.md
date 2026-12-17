@@ -6,6 +6,7 @@ Statische Website für costoff.de nach dem Briefing vom 04.12.2026, deployt übe
   - `/` Startseite (`index.html`)
   - `/karriere-coaching/` Karriere-Coaching
   - `/karriere-coaching/bewerbungstraining-akut/` Bewerbungstraining & Outplacement
+  - `/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung/` und `…/bewerbung-ueber-personalberater/` – alte Unterseiten mit Search-Console-Klicks, Texte wörtlich von der alten Seite
   - `/onboarding-coaching/` Onboarding
   - `/fuehrungskraeftecoaching/` Executive Coaching (Abschnitt `#selbst-und-stressmanagement`)
   - `/fuehrungskraeftecoaching/potenzialanalyse/` Hogan
