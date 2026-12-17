@@ -148,7 +148,9 @@ urls = sorted(f"{SITE}/{p + '/' if p else ''}" for p in pages)
     + "</urlset>\n"
 )
 if LIVE:
-    robots = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+    # Briefing Kapitel 7: Such- und KI-Crawler ausdrücklich zulassen
+    bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "*"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
 else:
     robots = "# Vorschau – nicht indexieren (Build ohne LIVE=1)\nUser-agent: *\nDisallow: /\n"
 (out / "robots.txt").write_text(robots)
