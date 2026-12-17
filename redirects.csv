@@ -1,0 +1,44 @@
+# Weiterleitungen (301) alter costoff.de-Adressen auf die neue Seite – einzige Quelle.
+# Spalten: alt,neu,hinweis
+#   alt     alte Adresse ohne abschließenden / (der Build legt die Variante mit / automatisch an)
+#   neu     Ziel: eine Seite der neuen Website (mit abschließendem /), optional mit #Abschnitt
+#   hinweis frei; "OFFEN" = Ziel noch mit der Kundin zu klären (Build gibt einen Hinweis aus)
+# Der Build prüft: jedes Ziel existiert, keine Kette (kein Ziel ist selbst eine alte Adresse),
+# keine alte Adresse doppelt. Zeilen mit # am Anfang sind Kommentare.
+#
+# OFFEN: /bg/… (bulgarische Seiten) – bewusst noch KEINE Regeln. Entscheidung der Kundin
+# steht aus (Call 18.12.2026). Bis dahin liefern alle /bg/-Adressen 404.
+# Bekannt: /bg, /bg/about, /bg/za-nas, /bg/impressum, /bg/zashtita-na-dannite, /bg/career-coaching,
+# /bg/executive-coaching, /bg/psychotherapy, /bg/psihoterapiya, /bg/ruhe (heute schon 404),
+# /bg/kouching-za-lideri, /bg/kouching-za-lideri/analiz-na-potentsiala,
+# /bg/kouching-za-lideri/spokoystvie, /bg/karierno-konsultirane,
+# /bg/karierno-konsultirane/obuchenie-za-kandidatstvane und deren Unterseiten
+# optimizatsiya-na-cv, podgotovka-za-intervyu, asesmen-tsentar, analiz-na-potentsiala-s-hogan,
+# pregovori-za-zaplata, kandidatstvane-chrez-rekrutyor.
+alt,neu,hinweis
+/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung,/karriere-coaching/bewerbungstraining-akut/,
+/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater,/karriere-coaching/bewerbungstraining-akut/,
+/karriere-coaching/bewerbungstraining-akut/vorbereitung-gehaltsverhandlung,/karriere-coaching/bewerbungstraining-akut/,
+/karriere-coaching/bewerbungstraining-akut/vorbereitung-bewerbungsgespraech,/karriere-coaching/bewerbungstraining-akut/,
+/karriere-coaching/bewerbungstraining-akut/vorbereitung-assessment-center,/karriere-coaching/bewerbungstraining-akut/#assessment-center,
+/karriere-coaching/bewerbungstraining-akut/potenzialanalyse-mit-hogan-assessments,/fuehrungskraeftecoaching/potenzialanalyse/,
+/fuehrungskraeftecoaching/ruhe,/fuehrungskraeftecoaching/#selbst-und-stressmanagement,
+/executive-coaching,/fuehrungskraeftecoaching/,
+/psychotherapie-hp,/uber-uns/,OFFEN: Ziel klärt Mert mit der Kundin
+/de,/,
+/de/uber-uns,/uber-uns/,
+/de/impressum,/impressum/,
+/de/datenschutz,/datenschutz/,
+/de/executive-coaching,/fuehrungskraeftecoaching/,
+/de/psychotherapie-hp,/uber-uns/,OFFEN: Ziel klärt Mert mit der Kundin
+/de/fuehrungskraeftecoaching,/fuehrungskraeftecoaching/,
+/de/fuehrungskraeftecoaching/ruhe,/fuehrungskraeftecoaching/#selbst-und-stressmanagement,
+/de/fuehrungskraeftecoaching/potenzialanalyse,/fuehrungskraeftecoaching/potenzialanalyse/,
+/de/karriere-coaching,/karriere-coaching/,
+/de/karriere-coaching/bewerbungstraining-akut,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/lebenslauf-optimierung,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/bewerbung-ueber-personalberater,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/vorbereitung-gehaltsverhandlung,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/vorbereitung-bewerbungsgespraech,/karriere-coaching/bewerbungstraining-akut/,
+/de/karriere-coaching/bewerbungstraining-akut/vorbereitung-assessment-center,/karriere-coaching/bewerbungstraining-akut/#assessment-center,
+/de/karriere-coaching/bewerbungstraining-akut/potenzialanalyse-mit-hogan-assessments,/fuehrungskraeftecoaching/potenzialanalyse/,
